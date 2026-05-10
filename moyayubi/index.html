@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>親指ちゃん - つり革よけゲーム</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <canvas id="gameCanvas"></canvas>
+        
+        <!-- UI部分 -->
+        <div class="ui-overlay">
+            <!-- スコア表示 -->
+            <div class="score-display">
+                <div class="score-label">スコア</div>
+                <div class="score-value" id="scoreValue">0</div>
+            </div>
+            
+            <!-- ハイスコア表示 -->
+            <div class="highscore-display">
+                <div class="highscore-label">ハイスコア</div>
+                <div class="highscore-value" id="highscoreValue">0</div>
+            </div>
+            
+            <!-- ゲームオーバー画面（右下） -->
+            <div class="game-over-overlay" id="gameOverOverlay" style="display: none;">
+                <div class="game-over-content">
+                    <h2>ゲームオーバー！</h2>
+                    <p class="final-score-text">スコア: <span id="finalScore">0</span></p>
+                    
+                    <!-- 難易度選択 -->
+                    <div class="game-over-difficulty">
+                        <p class="difficulty-label">次の難易度</p>
+                        <div class="game-over-difficulty-buttons">
+                            <button class="difficulty-btn-small" id="goEasy" data-difficulty="easy">易</button>
+                            <button class="difficulty-btn-small active" id="goNormal" data-difficulty="normal">中</button>
+                            <button class="difficulty-btn-small" id="goHard" data-difficulty="hard">難</button>
+                        </div>
+                    </div>
+                    
+                    <button id="restartBtn" class="restart-btn">リトライ</button>
+                </div>
+            </div>
+            
+            <!-- ジョイスティック コントローラー（右下） -->
+            <div class="joystick-container">
+                <div class="joystick-outer" id="joystickOuter">
+                    <div class="joystick-inner" id="joystickInner"></div>
+                </div>
+                <div class="joystick-label">左右移動</div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,296 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    font-family: 'Arial', sans-serif;
+}
+
+.game-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#gameCanvas {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    background: linear-gradient(to bottom, #87CEEB, #E0F6FF);
+    aspect-ratio: 9 / 16;
+}
+
+.ui-overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* スコア表示 */
+.score-display {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 15px 20px;
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+    pointer-events: auto;
+    z-index: 10;
+}
+
+.score-label {
+    color: #fff;
+    font-size: 12px;
+    font-weight: bold;
+    opacity: 0.8;
+}
+
+.score-value {
+    color: #fff;
+    font-size: 28px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+/* ハイスコア表示 */
+.highscore-display {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 15px 20px;
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+    pointer-events: auto;
+    z-index: 10;
+}
+
+.highscore-label {
+    color: #fff;
+    font-size: 12px;
+    font-weight: bold;
+    opacity: 0.8;
+}
+
+.highscore-value {
+    color: #FFD700;
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+/* ジョイスティック コントローラー */
+.joystick-container {
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: auto;
+    z-index: 20;
+}
+
+.joystick-outer {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    border: 3px solid rgba(255, 255, 255, 0.4);
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: grab;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    user-select: none;
+}
+
+.joystick-outer:active {
+    cursor: grabbing;
+}
+
+.joystick-inner {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.8), rgba(100, 150, 255, 0.6));
+    position: absolute;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    transition: transform 0.05s ease-out;
+}
+
+.joystick-label {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 12px;
+    margin-top: 10px;
+    text-align: center;
+}
+
+/* ゲームオーバー画面（右下ポップアップ） */
+.game-over-overlay {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+    z-index: 100;
+    pointer-events: auto;
+}
+
+.game-over-content {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 25px;
+    border-radius: 15px 15px 0 0;
+    text-align: center;
+    box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.3);
+    max-width: 200px;
+    margin: 20px;
+}
+
+.game-over-content h2 {
+    color: #fff;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.final-score-text {
+    color: rgba(255, 255, 255, 0.95) !important;
+    font-size: 16px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.restart-btn {
+    background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    pointer-events: auto;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.restart-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.restart-btn:active {
+    transform: scale(0.98);
+}
+
+/* ゲームオーバー画面内の難易度選択 */
+.game-over-difficulty {
+    margin: 12px 0;
+    padding: 10px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.difficulty-label {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 11px;
+    margin-bottom: 6px !important;
+    font-weight: bold;
+}
+
+.game-over-difficulty-buttons {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+}
+
+.difficulty-btn-small {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: bold;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.difficulty-btn-small:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.difficulty-btn-small.active {
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+    border-color: #fff;
+    color: #000;
+    box-shadow: 0 2px 8px rgba(255, 215, 0, 0.4);
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 600px) {
+    .score-display, .highscore-display {
+        padding: 10px 15px;
+        font-size: 11px;
+    }
+    
+    .score-value {
+        font-size: 18px;
+    }
+    
+    .joystick-container {
+        bottom: 20px;
+        right: 20px;
+    }
+    
+    .joystick-outer {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .joystick-inner {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .game-over-content {
+        max-width: 180px;
+        padding: 20px;
+        margin: 15px;
+    }
+    
+    .game-over-content h2 {
+        font-size: 18px;
+        margin-bottom: 8px;
+    }
+    
+    .final-score-text {
+        font-size: 14px;
+        margin-bottom: 12px;
+    }
+    
+    .restart-btn {
+        padding: 8px 16px;
+        font-size: 13px;
+    }
+}
